@@ -1,0 +1,158 @@
+index,word1,word2,expected,llm_output,category,panini_rule,input_tokens,output_tokens,total_tokens,correct
+1,deva,artha,devārtha,devaartha,vowel,6.1.101,54,6,60,False
+2,rāma,ayanam,rāmāyaṇam,ramayanam,vowel,6.1.101,56,7,63,False
+3,hima,ālaya,himālaya,himālaya,vowel,6.1.101,55,6,61,True
+4,mahā,ātmā,mahātmā,mahātmā,vowel,6.1.101,56,7,63,True
+5,para,artha,parārtha,paramartha,vowel,6.1.101,53,6,59,False
+6,vidyā,ālaya,vidyālaya,vidyalaya,vowel,6.1.101,56,7,63,False
+7,rāja,ājñā,rājājñā,raja ajña,vowel,6.1.101,57,6,63,False
+8,śiva,ālaya,śivālaya,sivaAlaya,vowel,6.1.101,55,7,62,False
+9,dharma,ātmā,dharmātmā,dharmātmā,vowel,6.1.101,56,8,64,True
+10,guṇa,ākara,guṇākara,guṇākara,vowel,6.1.101,57,8,65,True
+11,muni,indra,munīndra,munindra,vowel,6.1.101,54,6,60,False
+12,kavi,indra,kavīndra,kavendta,vowel,6.1.101,54,6,60,False
+13,girī,īśa,girīśa,girisah,vowel,6.1.101,55,6,61,False
+14,hari,indra,harīndra,haryindra,vowel,6.1.101,54,7,61,False
+15,ravi,indra,ravīndra,ravindrа,vowel,6.1.101,54,7,61,False
+16,bhānu,udaya,bhānūdaya,bhanudaya,vowel,6.1.101,55,7,62,False
+17,sādhu,uktam,sādhūktam,sadhvuktam,vowel,6.1.101,56,9,65,False
+18,vidhu,udaya,vidhūdaya,vidhudaya,vowel,6.1.101,54,7,61,False
+19,deva,indra,devendra,devendra,vowel,6.1.87,54,5,59,True
+20,upa,indra,upendra,upendra,vowel,6.1.87,54,5,59,True
+21,nara,indra,narendra,narendra,vowel,6.1.87,54,6,60,True
+22,sura,indra,surendra,surendra,vowel,6.1.87,54,6,60,True
+23,rāja,indra,rājendra,raajendra,vowel,6.1.87,55,6,61,False
+24,gaja,indra,gajendra,gajendr,vowel,6.1.87,54,6,60,False
+25,yoga,indra,yogendra,yogendra,vowel,6.1.87,53,5,58,True
+26,mahā,īśa,maheśa,maha-isha,vowel,6.1.87,55,8,63,False
+27,vana,uṣas,vanoṣas,vanoṣas,vowel,6.1.87,56,8,64,True
+28,sūrya,udaya,sūryodaya,suryodaya,vowel,6.1.87,56,7,63,False
+29,hima,udaka,himodaka,himodaka,vowel,6.1.87,54,6,60,True
+30,mahā,utsava,mahotsava,mahatsava,vowel,6.1.87,55,6,61,False
+31,nava,udita,navodita,navaudita,vowel,6.1.87,54,6,60,False
+32,para,upakāra,paropakāra,paraupakara,vowel,6.1.87,55,7,62,False
+33,mama,eva,mamaiva,mamaiva,vowel,6.1.88,52,6,58,True
+34,tava,eva,tavaiva,taveva,vowel,6.1.88,53,5,58,False
+35,eka,eka,ekaika,ekeka,vowel,6.1.88,54,5,59,False
+36,sadā,eva,sadaiva,sadaiva,vowel,6.1.88,53,6,59,True
+37,mahā,auṣadham,mahauṣadham,mahauṣadham,vowel,6.1.88,57,9,66,True
+38,para,oṣadhi,parauṣadhi,parauṣadhi,vowel,6.1.88,56,9,65,True
+39,ca,auṣadham,cauṣadham,ca-auṣadham,vowel,6.1.88,56,10,66,False
+40,iti,api,ityapi,itiapi,vowel,6.1.77,53,6,59,False
+41,yadi,api,yadyapi,yady api,vowel,6.1.77,53,6,59,True
+42,prati,ekam,pratyekam,praty ekam,vowel,6.1.77,54,7,61,True
+43,ati,anta,atyanta,atiyanta,vowel,6.1.77,54,6,60,False
+44,madhu,ari,madhvari,madhvari,vowel,6.1.77,54,6,60,True
+45,anu,aya,anvaya,anuyaya,vowel,6.1.77,54,6,60,False
+46,su,āgatam,svāgatam,suāgatam,vowel,6.1.77,54,7,61,False
+47,guru,ādeśa,gurvādeśa,gurvadeśa,vowel,6.1.77,55,8,63,False
+48,ne,anam,nayanam,nenam,vowel,6.1.78,53,5,58,False
+49,po,anam,pavanam,ponam,vowel,6.1.78,53,5,58,False
+50,śe,anam,śayanam,śenam,vowel,6.1.78,54,6,60,False
+51,bho,anam,bhavanam,bhonam,vowel,6.1.78,54,6,60,False
+52,prati,ūha,pratyūha,pratiūha,vowel,6.1.77,55,7,62,False
+53,abhi,udaya,abhyudaya,abhyudaya,vowel,6.1.77,54,7,61,True
+54,ni,ūna,nyūna,niuna,vowel,6.1.77,54,5,59,False
+55,vi,ākhyā,vyākhyā,vyākhyā,vowel,6.1.77,55,8,63,True
+56,su,ukti,sūkti,suukti,vowel,6.1.101,53,6,59,False
+57,paramā,īśvara,parameśvara,parama-ishvara,vowel,6.1.87,56,9,65,False
+58,rasa,āyana,rasāyana,rasāyana,vowel,6.1.101,54,6,60,True
+59,antar,ātman,antarātman,antaratman,vowel,6.1.101,55,6,61,False
+60,tathā,eva,tathaiva,tathāva,vowel,6.1.88,54,7,61,False
+61,kva,api,kvāpi,kvapi,vowel,6.1.101,53,5,58,False
+62,na,uta,nota,nauta,vowel,6.1.87,53,5,58,False
+63,yathā,ucitam,yathocitam,yathoicitam,vowel,6.1.87,56,8,64,False
+64,tat,śivam,tacchivam,tat śivam,consonant,8.4.40,55,8,63,False
+65,sat,cit,saccit,saccit,consonant,8.4.40,53,6,59,True
+66,ut,śiṣṭa,ucchiṣṭa,utśiṣṭa,consonant,8.4.40,58,11,69,False
+67,tat,ca,tacca,tat ca,consonant,8.4.40,53,6,59,False
+68,sat,śāstra,sacchāstra,satsāstra,consonant,8.4.40,54,7,61,False
+69,vāk,cala,vākcala,vāccala,consonant,8.4.40,55,7,62,False
+70,ut,chedana,ucchedana,utchedana,consonant,8.4.40,54,7,61,False
+71,tat,janma,tajjanma,tatjanma,consonant,8.4.40,54,6,60,False
+72,aham,gacchāmi,ahaṃ gacchāmi,aham gacchāmi,consonant,8.3.23,57,10,67,False
+73,tvam,asi,tvam asi,tvamasi,consonant,8.3.23,53,6,59,True
+74,kim,karoṣi,kiṃ karoṣi,kimkaroṣi,consonant,8.3.23,56,9,65,False
+75,sam,skāra,saṃskāra,samskāra,consonant,8.3.23,54,7,61,False
+76,sam,sāra,saṃsāra,samsāra,consonant,8.3.23,54,7,61,False
+77,sam,yoga,saṃyoga,samyoga,consonant,8.3.23,52,6,58,False
+78,tat,dhana,taddhana,tatdhana,consonant,8.4.53,54,6,60,False
+79,vāk,devī,vāgdevī,vāgdevī,consonant,8.4.53,55,8,63,True
+80,sat,guru,sadguru,satguru,consonant,8.4.53,52,6,58,False
+81,ap,ja,abja,apja,consonant,8.4.53,52,5,57,False
+82,tat,ananta,tadananta,tad ananta,consonant,8.4.53,54,7,61,True
+83,ut,gama,udgama,udgama,consonant,8.4.53,53,5,58,True
+84,tat,ṭīkā,taṭṭīkā,tat ṭīkā,consonant,8.4.41,58,11,69,False
+85,sat,ḍayate,saḍḍayate,saDDayate,consonant,8.4.41,56,8,64,False
+86,ut,ḍīna,uḍḍīna,utḍīna,consonant,8.4.41,56,8,64,False
+87,ut,ṭaṅka,uṭṭaṅka,utṭaṅka,consonant,8.4.41,58,10,68,False
+88,tat,ḍayana,taḍḍayana,tatḍayana,consonant,8.4.41,57,8,65,False
+89,vāk,pati,vākpati,vagpati,consonant,8.4.55,55,6,61,False
+90,sat,kāra,satkāra,satkāra,consonant,8.4.55,54,7,61,True
+91,tat,para,tatpara,tatpara,consonant,8.4.55,53,6,59,True
+92,ud,tama,uttama,uttama,consonant,8.4.55,53,5,58,True
+93,ud,kṛṣṭa,utkṛṣṭa,utkṛṣṭa,consonant,8.4.55,59,12,71,True
+94,ud,patti,utpatti,udpatti,consonant,8.4.55,53,6,59,False
+95,rām,ayana,rāmāyaṇa,ramayana,consonant,8.4.1,54,6,60,False
+96,pari,namana,pariṇamana,parinamana,consonant,8.4.1,54,7,61,False
+97,pra,nāma,praṇāma,pranama,consonant,8.4.1,55,5,60,False
+98,nis,nāyaka,niṣṇāyaka,nisnāyaka,consonant,8.4.1,56,8,64,False
+99,vi,nyāsa,vinyāsa,vinyāsa,consonant,8.4.1,54,7,61,True
+100,ṣaṭ,māsa,ṣaṇmāsa,sannmasa,consonant,8.4.45,59,7,66,False
+101,etat,murāri,etanmurāri,etad murāri,consonant,8.4.45,55,8,63,False
+102,vāk,īśa,vāgīśa,vāgīśa,consonant,8.4.53,56,9,65,True
+103,ap,indhana,abindhana,apindhana,consonant,8.4.53,54,7,61,False
+104,ut,lāsa,ullāsa,utlāsa,consonant,8.4.60,54,7,61,False
+105,tat,lokam,tallokam,tatlokam,consonant,8.4.60,54,7,61,False
+106,sam,rakṣaṇa,saṃrakṣaṇa,samrakṣaṇa,consonant,8.3.23,58,11,69,False
+107,sat,hṛdaya,sadhṛdaya,sathrdaya,consonant,8.4.62,56,7,63,False
+108,vāk,hari,vāgghari,vaghari,consonant,8.4.62,55,5,60,False
+109,rāmaḥ,gacchati,rāmo gacchati,rāmo gacchati,visarga,6.1.113,60,10,70,True
+110,rāmaḥ,vadati,rāmo vadati,ramaḥ vadati,visarga,6.1.113,58,10,68,False
+111,bālaḥ,dhāvati,bālo dhāvati,bālo dhāvati,visarga,6.1.113,60,10,70,True
+112,sūryaḥ,uditaḥ,sūrya uditaḥ,suryoditah,visarga,6.1.114,63,8,71,False
+113,devaḥ,jayati,devo jayati,devajayati,visarga,6.1.113,57,7,64,False
+114,naraḥ,gacchati,naro gacchati,narag gacchati,visarga,6.1.113,59,9,68,False
+115,śiṣyaḥ,namati,śiṣyo namati,śiṣyo namati,visarga,6.1.113,61,10,71,True
+116,rāmaḥ,bhavati,rāmo bhavati,raamo bhavati,visarga,6.1.113,59,8,67,False
+117,munīḥ,vadati,munir vadati,munirvadati,visarga,8.3.15,57,8,65,True
+118,punaḥ,gacchati,punar gacchati,punargacchati,visarga,8.3.15,59,8,67,True
+119,rāmaḥ,atra,rāmo'tra,ramaatra,visarga,6.1.109,58,6,64,False
+120,devaḥ,api,devo'pi,devāpi,visarga,6.1.109,56,6,62,False
+121,naraḥ,asti,naro'sti,naroasti,visarga,6.1.109,57,6,63,False
+122,śiṣyaḥ,agacchat,śiṣyo'gacchat,śiṣyo gacchat,visarga,6.1.109,62,11,73,False
+123,bālaḥ,ayam,bālo'yam,bālāyam,visarga,6.1.109,58,8,66,False
+124,rāmaḥ,ca,rāmaśca,rāmaśca,visarga,8.3.34,57,8,65,True
+125,rāmaḥ,ṭīkā,rāmaṣṭīkā,ramastitika,visarga,8.3.34,62,7,69,False
+126,naraḥ,ca,naraśca,naraśca,visarga,8.3.34,56,7,63,True
+127,balaḥ,tatra,balastatra,balas tatra,visarga,8.3.34,57,7,64,True
+128,devaḥ,ca,devaśca,devashca,visarga,8.3.34,56,6,62,False
+129,śiṣyaḥ,tatra,śiṣyastatra,śiṣyas tatra,visarga,8.3.34,61,10,71,True
+130,rāmaḥ,karoti,rāmaḥ karoti,ramaḥ karoti,visarga,8.3.37,58,10,68,False
+131,devaḥ,paśyati,devaḥ paśyati,"devah paśyati
+
+Wait, let me reconsider. Applying sandhi rules for visarga (voiceless stop) + vowel:
+
+devah paśyati → devaḥ paśyati",visarga,8.3.37,59,50,109,False
+132,bālaḥ,khādati,bālaḥ khādati,bālaḥ khādati,visarga,8.3.37,59,12,71,True
+133,naraḥ,phalam,naraḥ phalam,naraphalam,visarga,8.3.37,57,6,63,False
+134,śiṣyaḥ,paṭhati,śiṣyaḥ paṭhati,śiṣyapaṭhati,visarga,8.3.37,64,14,78,False
+135,devāḥ,gacchanti,devā gacchanti,devā gacchanti,visarga,6.1.114,59,9,68,True
+136,narāḥ,vadanti,narā vadanti,narā vadanti,visarga,6.1.114,57,7,64,True
+137,bālāḥ,dhāvanti,bālā dhāvanti,bāladhāvanti,visarga,6.1.114,60,10,70,False
+138,śiṣyāḥ,namanti,śiṣyā namanti,śiṣyā namanti,visarga,6.1.114,61,11,72,True
+139,munayaḥ,ājagmuḥ,munaya ājagmuḥ,munayājagmuḥ,visarga,6.1.114,63,11,74,False
+140,agniḥ,vahati,agnir vahati,agnirvahati,visarga,8.3.15,57,8,65,True
+141,hariḥ,vadati,harir vadati,harivadati,visarga,8.3.15,57,7,64,False
+142,guruḥ,vadati,gurur vadati,guruvadati,visarga,8.3.15,57,7,64,False
+143,bhānuḥ,uditaḥ,bhānur uditaḥ,bhānuuditaḥ,visarga,8.3.15,62,12,74,False
+144,kaviḥ,ayam,kavir ayam,kavy ayam,visarga,8.3.15,57,7,64,False
+145,rāmaḥ,śete,rāmaśśete,rāmaś śete,visarga,8.3.34,58,9,67,True
+146,balaḥ,carati,balaścarati,balaccarati,visarga,8.3.34,57,7,64,False
+147,naraḥ,saḥ,naras saḥ,naras sah,visarga,8.3.34,59,7,66,False
+148,antaḥ,karaṇa,antaḥkaraṇa,antahkarana,visarga,8.3.37,60,7,67,False
+149,namaḥ,te,namaste,namaste,visarga,8.3.34,56,5,61,True
+150,svaḥ,patiḥ,svaḥpatiḥ,svaḥpatiḥ,visarga,8.3.37,60,12,72,True
+151,bhoḥ,rāma,bho rāma,bho rāma,visarga,8.3.14,58,8,66,True
+152,aśvaḥ,iva,aśva iva,aśva iva,visarga,6.1.114,58,8,66,True
+153,punaḥ,punaḥ,punaḥ punaḥ,punaruna​ḥ,visarga,8.3.37,60,11,71,False

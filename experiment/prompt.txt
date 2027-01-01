@@ -1,0 +1,1 @@
+Apply Sanskrit sandhi rules to combine these two words: [word1] + [word2]. Give ONLY the combined Sanskrit word as your answer. No explanation, no Devanāgarī, just the IAST transliteration.

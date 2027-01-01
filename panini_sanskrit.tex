@@ -1,0 +1,365 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.55cm]{geometry}
+\usepackage{amsmath,booktabs,tabularx,array,xcolor,enumitem,microtype,titlesec,caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{newunicodechar}
+\newunicodechar{ā}{\=a}\newunicodechar{ī}{\={\i}}\newunicodechar{ū}{\=u}
+\newunicodechar{ṛ}{\d{r}}\newunicodechar{ṇ}{\d{n}}\newunicodechar{ṣ}{\d{s}}
+\newunicodechar{ṭ}{\d{t}}\newunicodechar{ḥ}{\d{h}}\newunicodechar{ṃ}{\d{m}}
+\newunicodechar{ś}{\'s}\newunicodechar{Ś}{\'S}\newunicodechar{ñ}{\~n}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\definecolor{head}{RGB}{31,97,160}
+\titleformat*{\section}{\Large\bfseries\color{head}}
+\titleformat*{\subsection}{\large\bfseries\color{head}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Efficiency Gap},pdfauthor={Aarya Lavania}}
+\newcommand{\Pan}{Pāṇini}
+\newcommand{\Ast}{Aṣṭādhyāyī}
+\title{\color{head}\bfseries The Efficiency Gap: An Information-Theoretic Comparison of Pāṇinian Grammar and Modern Large Language Models}
+\author{Aarya Lavania}
+\date{February 24, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Modern Large Language Models (LLMs) such as GPT-4 have achieved unprecedented linguistic fluency through massive statistical scaling, but at significant computational and environmental cost. This paper compares the representational size of \Pan's \Ast---a formal grammar roughly 2,500 years old---with that of contemporary neural models. I estimate storage sizes for Pāṇinian rules, Python syntax, and three LLMs to quantify what I call the ``Architectural Cost of Generality,'' and use Shannon entropy to describe how rules are distributed across functional types in the two formal systems. Under the stated assumptions the LLMs are between $10^7$ and $10^8$ times larger than the grammar, although they also encode far more than grammar. A separate experiment tests Claude Haiku 4.5 on 153 Sanskrit sandhi transformations. All 153 are covered by roughly 21 governing Pāṇinian rules, while the LLM, prompted without those rules, is correct on 33.3\% of cases under strict scoring (51.0\% under lenient, diacritic-tolerant scoring) and uses an average of 63.5 tokens per query. These findings do not argue that LLMs should be reduced to rule-books. They suggest that, in narrow domains fully described by rules, relying on statistical learning alone is costly, and that neuro-symbolic hybrids combining formal rigour with neural flexibility deserve closer attention.
+\end{abstract}
+\noindent\textbf{Keywords:} Sanskrit, \Pan, Large Language Models, Information Theory, Shannon Entropy, Compression Ratio, AI Efficiency, Sandhi, Neuro-symbolic AI
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+Modern AI systems such as GPT-4, Claude, and Llama achieve strong language performance using very large neural networks trained on massive datasets. This approach requires enormous computational power, high financial cost, and significant energy use. As models continue to scale, concerns about efficiency and sustainability have become harder to ignore, and it is worth asking whether the focus on scale has overshadowed more efficient methods.
+
+Before statistical models came to dominate natural language processing, formal rule-based systems were common. One of the most advanced early examples of a formal grammar is \Pan's \Ast, composed roughly 2,500 years ago, which describes Sanskrit in 3,959 rules (the exact count varies slightly between editions). \Pan's grammar is both comprehensive and remarkably concise. It anticipated several ideas that later appeared in formal language theory; Ingerman (1967) even proposed renaming Backus--Naur Form the ``Pāṇini--Backus Form.'' It shows how much of a language's structure can be captured in a very compact formal description.
+
+This paper compares \Pan's grammar with modern large language models, measuring storage size across \Pan's system, Python syntax, and several LLMs, and the distribution of rule types in the two formal systems. The results show a large gap in representational size. The systems do not have the same scope, so this gap is a cost of generality as well as of architecture. An empirical experiment (Section~\ref{sec:exp}) complements the size comparison by testing one LLM on 153 Sanskrit sandhi transformations.
+
+The study does not propose replacing neural networks with rule-based systems. It highlights the cost of current architectures and suggests that hybrid approaches combining formal structure with statistical learning deserve closer attention.
+
+\section{Literature Review}
+\subsection{\Pan{} and Formal Language Theory}
+Briggs (1985) argued that the Sanskrit grammatical tradition anticipated modern work in knowledge representation. He observed that the Indian grammarians had developed a method of paraphrasing Sanskrit sentences that matches semantic-network representations in both substance and form, making it possible to state the meaning of a sentence unambiguously. In this analysis of \emph{śābdabodha} (verbal understanding), the action (\emph{kriyā}) is the organising centre to which the other elements of the sentence are related. Briggs's claim concerns this technical, analytical use of Sanskrit in the later grammatical tradition, not the \Ast{} itself, but it is an important precedent for comparing Sanskrit grammar with AI representations.
+
+Staal (1965) examined \Pan's rules directly in terms of formal language theory, showing that many of them apply only within specified contexts, as context-sensitive rules do.
+
+\subsection{Mathematical Optimality of Pāṇinian Structure}
+Petersen (2004) gave a mathematical analysis of \Pan's Śivasūtras, the ordered list of sounds from which the grammar's sound classes are abbreviated. Using set theory and Hasse diagrams, Petersen showed that the required classes cannot all be represented as intervals of a list without repeating a sound, and that \Pan's repetition of \emph{h} is the best possible modification. This result concerns the Śivasūtras, not the grammar as a whole.
+
+Other features of the grammar also serve concision. Through \emph{anuvṛtti}, elements of earlier rules carry forward implicitly into later ones, loosely like a variable that stays in scope in a program. Kiparsky (2009) argues that central features of the grammar's architecture, including its levels of representation and rule ordering, are motivated by the goal of maximum compression. This principle of \emph{lāghava} (economy) contributes to a grammatical description in approximately 4,000 rules, a stark contrast to the statistical approach of modern LLMs.
+
+\subsection{Modern Large Language Models}
+Large Language Models learn statistical patterns from massive text corpora rather than encoding explicit grammatical rules. Models like GPT-4, Claude, Gemini, and Llama distribute linguistic knowledge implicitly across billions, and in some cases reportedly trillions, of numerical parameters.
+
+Most are built on the transformer. Vaswani et al.\ (2017) introduced this architecture and showed, on machine translation and parsing, that attention could replace recurrence and convolution. Later models scaled it up greatly: GPT-4 is reported by unofficial sources to use approximately 1.8 trillion parameters. The working assumption is that sufficient data and parameters allow statistical patterns to approximate linguistic complexity without hand-crafted rules. Methods such as quantisation, distillation, and sparse mixtures of experts reduce the cost of these models, but they do not supply explicit grammatical structure, which is the contrast examined here.
+
+\subsection{Gap in Literature}
+\Pan's contributions to formal language theory and modern LLM architecture have mostly been studied separately. Computational work on Sanskrit has produced sandhi tools and benchmarks such as SandhiKosh (Bhardwaj et al., 2018), and recent work has fine-tuned an LLM for sandhi splitting (Samarth P \& Mahalingam, 2025). I am not aware of prior work that directly compares the representational size of \Pan's grammar with that of LLMs. This comparison is offered as a first, approximate step.
+
+\section{Methodology}
+\subsection{Overview}
+This study compares \Pan's Sanskrit grammar, Python syntax, and three contemporary LLMs (GPT-4, Gemini 2.5, and Llama 3.1). Storage size is estimated for all five systems. Shannon entropy is calculated only for the two formal systems, because it requires a division into rule types that LLMs do not have. Section~\ref{sec:exp} supplements this analysis with an empirical experiment on a further model, Claude Haiku 4.5.
+
+\subsection{Data Collection}
+\subsubsection{\Pan's \Ast}
+\Pan's grammatical system consists of 3,959 sūtras (rules) organised into eight chapters. For entropy analysis, I categorised these rules into five functional types based on their operational role (Table~\ref{tab:prules}). The counts are approximate: four are rounded to the nearest hundred, and the last category contains the remainder.
+
+\begin{table}[htbp]\centering
+\caption{Approximate distribution of rule types in \Pan's \Ast}\label{tab:prules}
+\begin{tabularx}{.92\textwidth}{lrX}\toprule
+\textbf{Rule Type}&\textbf{Count}&\textbf{Description}\\\midrule
+Rewrite rules&1,200&Basic transformations of phonemes and morphemes\\
+Context-sensitive rules&800&Rules that apply conditionally based on phonological environment\\
+Metarules&400&Rules about rules; specify scope and application order\\
+Zero rules&300&Rules involving deletion or null morphemes\\
+Technical auxiliaries&1,259&Technical definitions, exceptions, and auxiliary specifications\\\midrule
+\textbf{Total}&\textbf{3,959}&\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsubsection{Python Programming Syntax}
+Python represents a modern formal language designed for computational purposes. I approximate its grammar (Python Software Foundation, 2024) as 125 production rules in six categories (Table~\ref{tab:pyrules}). The exact number depends on the Python version and on how productions are counted.
+
+\begin{table}[htbp]\centering
+\caption{Approximate distribution of rule types in Python syntax}\label{tab:pyrules}
+\begin{tabular}{lr}\toprule
+\textbf{Rule Type}&\textbf{Count}\\\midrule
+Expression rules&40\\Statement rules&30\\Definition rules&20\\Control flow rules&15\\Exception handling rules&10\\Auxiliary rules&10\\\midrule
+\textbf{Total}&\textbf{125}\\\bottomrule
+\end{tabular}\end{table}
+
+\subsubsection{Large Language Models}
+Table~\ref{tab:params} lists the parameter counts used. Only the Llama 3.1 count is official. The developers of GPT-4 and Gemini 2.5 have not disclosed parameter counts, so the figures shown are unofficial estimates and should be read as orders of magnitude. Storage is calculated at 16-bit precision for all models.
+
+\begin{table}[htbp]\centering
+\caption{Parameter counts for contemporary large language models}\label{tab:params}
+\begin{tabular}{lrl}\toprule
+\textbf{Model}&\textbf{Parameters}&\textbf{Status of figure}\\\midrule
+GPT-4&$\sim$1.8 trillion&Unofficial estimate; not disclosed in OpenAI (2023)\\
+Gemini 2.5&$\sim$1 trillion&Unofficial estimate; not disclosed by Google\\
+Llama 3.1 (405B)&405 billion&Official (Meta AI, 2024)\\\bottomrule
+\end{tabular}\end{table}
+
+Anthropic has not disclosed parameter counts for Claude models. Claude Haiku 4.5 is therefore excluded from the size comparison and appears only in the experiment, whose accuracy and token results do not depend on a parameter count.
+
+\subsection{Shannon Entropy Calculation}
+Shannon entropy, introduced by Claude Shannon (1948), quantifies the uncertainty in a probability distribution. For a discrete system with $n$ categories, entropy $H$ is calculated as:
+\begin{equation}H=-\sum_{i=1}^{n}p(x_i)\log_2 p(x_i)\end{equation}
+where $p(x_i)$ is the proportion of rules in category $i$:
+\begin{equation}p(x_i)=\frac{\text{count}_i}{\text{total rules}}\end{equation}
+
+Here $H$ measures how evenly rules are spread across the chosen categories. It does not measure the information content, redundancy, or efficiency of the grammar itself, and it depends on the categories chosen. No corresponding value is claimed for LLMs.
+
+\begin{table}[htbp]\centering
+\caption{Shannon entropy calculation for \Pan's system}\label{tab:pent}
+\begin{tabular}{lrrr}\toprule
+\textbf{Rule Type}&\textbf{Count}&$p(x)$&$p(x)\log_2p(x)$\\\midrule
+Rewrite rules&1,200&0.3031&$-0.5220$\\
+Context-sensitive rules&800&0.2021&$-0.4662$\\
+Metarules&400&0.1010&$-0.3341$\\
+Zero rules&300&0.0758&$-0.2820$\\
+Technical auxiliaries&1,259&0.3180&$-0.5256$\\\midrule
+\textbf{Sum}&&&$\mathbf{-2.1300}$\\
+\textbf{Entropy} $H$&&&\textbf{2.13 bits}\\\bottomrule
+\end{tabular}
+
+\smallskip{\footnotesize The sum is computed from unrounded terms.}
+\end{table}
+
+The maximum possible entropy for a 5-category system is $\log_2(5)=2.32$ bits. \Pan's value of 2.13 bits is 91.7\% of this maximum: the rules are spread fairly evenly across the five types, with no single type dominating.
+
+\subsection{Compression Ratio Calculation}\label{sec:size}
+For formal grammar systems:
+\begin{equation}\text{Size}_{\text{grammar}}=N_{\text{rules}}\times C_{\text{avg}}\times 8\text{ bits/character}\end{equation}
+For \Pan's system I assume an average of 9 characters per rule: $3{,}959\times9\times8=285{,}048$ bits ($\approx35.6$ KB). For Python I assume 15: $125\times15\times8=15{,}000$ bits ($\approx1.9$ KB). Both averages are low. The eight sūtras in Table~\ref{tab:sutras}, for example, average 14.5 characters in transliteration, counting spaces. Section~\ref{sec:comp} therefore tests how much the result depends on this assumption.
+
+For large language models:
+\begin{equation}\text{Size}_{\text{LLM}}=N_{\text{parameters}}\times16\text{ bits/parameter}\end{equation}
+\begin{equation}\text{Expansion Factor}=\frac{\text{Size}_{\text{LLM}}}{\text{Size}_{\text{Pāṇini}}}\end{equation}
+
+\section{Empirical Experiment}\label{sec:exp}
+\subsection{Motivation}
+The figures in Section 3 describe size. They say nothing on their own about whether an LLM can actually do what \Pan's rules do. To check this directly, I designed an experiment on Sanskrit sandhi---the rules that govern how sounds combine at word and morpheme boundaries. Sandhi is a good test bed for a formal-versus-statistical comparison, because its outputs are specified by explicit rules. Some rules are optional, so a few inputs can have more than one valid output, but there is far less room for variation than in most language tasks.
+
+The question I wanted to answer was simple: across a fixed set of sandhi transformations, how few Pāṇinian rules are needed to account for all of them, and how does a contemporary LLM perform on the same set?
+
+\subsection{Dataset}
+I built a dataset of 153 sandhi transformations across three categories: 63 vowel sandhi pairs, 45 consonant sandhi pairs, and 45 visarga sandhi pairs. Of these, 123 are standard textbook cases drawn from Katre (1987) and verified against the Sanskrit Heritage Site's sandhi analyser (\texttt{sanskrit.inria.fr}). The remaining 30 are edge cases: less common visarga contexts, fixed expressions (such as \emph{namaḥ + te → namaste}, which is itself regular), and compound vowel pairs where two rules could plausibly apply.
+
+For each pair I recorded the two input words, one expected output, and the governing Pāṇinian sūtra. All of these are included in the raw log described below.
+
+\subsection{Method}
+Each of the 153 pairs was sent once to Claude Haiku 4.5 through the Anthropic Messages API as a separate prompt (model identifier \path{claude-haiku-4-5-20251001}):
+\begin{quote}``Apply Sanskrit sandhi rules to combine these two words: [word1] + [word2]. Give ONLY the combined Sanskrit word as your answer. No explanation, no Devanāgarī, just the IAST transliteration.''\end{quote}
+I logged the model's output, the input token count, and the output token count for every call. The full raw log is the supplementary file \path{sandhi_results_raw.csv}.
+
+I chose Claude Haiku rather than a larger model deliberately: the cost argument is stronger if it holds even for a small model. The accuracy results apply to this model and this prompt only. A larger model, or a prompt that included the rules or worked examples, might score higher.
+
+\subsection{Scoring}
+A small but important methodological issue surfaced once the results came in. The model sometimes produced answers that matched the expected form except for missing IAST diacritics---for example, returning \emph{munindra} in place of \emph{munīndra}, or \emph{bhanudaya} in place of \emph{bhānūdaya}. Whether to count such answers as correct is a judgement call. To avoid pre-deciding it, I scored every answer twice:
+
+\textbf{Strict correctness:} a character match against the expected IAST form, including all macrons and diacritical marks. Spaces are ignored, so \emph{balas tatra} counts as a match for \emph{balastatra}.
+
+\textbf{Lenient correctness:} a normalised match that also ignores macrons, underdots, accent marks, letter case, and punctuation.
+
+I report both numbers. The strict number is the headline figure, since the prompt asked for IAST. Neither score is perfect. Lenient scoring can be too generous, because without macrons it cannot tell whether a vowel was correctly lengthened or one vowel was simply dropped, and without underdots it accepts \emph{tat ṭīkā} for \emph{taṭṭīkā}. It can also be too harsh, because it does not recognise other romanisation schemes, or valid optional forms that differ from the one recorded.
+
+\subsection{Pāṇinian Coverage}
+The 153 transformations were each mapped to one governing sūtra. The full set maps to 21 distinct Pāṇinian rules. Table~\ref{tab:sutras} shows the eight most frequent; the remaining 13 account for the other 60 cases.
+
+\begin{table}[htbp]\centering
+\caption{Most frequent Pāṇinian rules in the dataset}\label{tab:sutras}
+\begin{tabular}{lcl}\toprule
+\textbf{Sūtra}&\textbf{Cases}&\textbf{Operation}\\\midrule
+6.1.101&22&Savarṇa dīrgha (\emph{a/ā + a/ā → ā}, etc.)\\
+6.1.87&17&Guṇa substitution (\emph{a + i → e}, \emph{a + u → o})\\
+6.1.77&12&Yaṇ substitution (\emph{i → y}, \emph{u → v} before a dissimilar vowel)\\
+8.3.34&10&Visarga → \emph{s} before voiceless consonants\\
+8.3.37&8&Visarga retention (optional) before \emph{k, kh, p, ph}\\
+8.4.53&8&Jaśtva (voicing of obstruents before voiced stops)\\
+8.4.40&8&Ścutva (palatal assimilation)\\
+6.1.88&8&Vṛddhi (\emph{a + e → ai}, \emph{a + o → au})\\\bottomrule
+\end{tabular}\end{table}
+
+Only the main rule is recorded for each case. Some outputs also need a secondary rule: in \emph{rāma + ayanam → rāmāyaṇam}, 6.1.101 lengthens the vowel, but the change of \emph{n} to \emph{ṇ} comes from a separate rule in 8.4. Twenty-one is therefore the number of governing rules, not of every rule a full derivation would use. The count is also approximate, because a few labels name a closely related rule rather than the exact one. Visarga before voiced consonants, for example, is labelled 6.1.113 where 6.1.114 is the more precise reference. The labels do not affect the accuracy results. This paper does not report a test of a software implementation of the rules.
+
+\subsection{LLM Results}
+Claude Haiku's performance across the 153 transformations is summarised in Table~\ref{tab:llm}.
+\begin{table}[htbp]\centering
+\caption{LLM results across 153 sandhi transformations}\label{tab:llm}
+\begin{tabular}{lr}\toprule
+\textbf{Metric}&\textbf{Value}\\\midrule
+Total transformations&153\\
+Strict accuracy (IAST match)&51 / 153 (33.3\%)\\
+Lenient accuracy (diacritic-tolerant)&78 / 153 (51.0\%)\\
+Incorrect under both scorings&75 / 153 (49.0\%)\\
+Correct only under lenient scoring&27 / 153 (17.6\%)\\
+Total input tokens&8,546\\
+Total output tokens&1,166\\
+Average tokens per transformation&63.5\\\bottomrule
+\end{tabular}\end{table}
+
+The 27 answers that are correct only under lenient scoring differ from the expected form almost entirely in diacritics. If spaces also had to match exactly, strict accuracy would be 41/153 (26.8\%). In most of the remaining 75, the model applied the wrong rule, applied no rule at all (joining the inputs unchanged), or produced an output that is not a valid Sanskrit form; a few may reflect a different romanisation (Section~\ref{sec:sample}). The 95\% Wilson confidence intervals are 26.4--41.1\% for strict accuracy and 43.1--58.8\% for lenient accuracy. Of the 63.5 tokens per query, about 55.9 are the input prompt and 7.6 are the model's output.
+
+Table~\ref{tab:cat} breaks the results down by category.
+\begin{table}[htbp]\centering
+\caption{Accuracy by sandhi category}\label{tab:cat}
+\begin{tabular}{lrrr}\toprule
+\textbf{Category}&\textbf{n}&\textbf{Strict}&\textbf{Lenient}\\\midrule
+Vowel&63&21/63 (33.3\%)&30/63 (47.6\%)\\
+Consonant&45&11/45 (24.4\%)&24/45 (53.3\%)\\
+Visarga&45&19/45 (42.2\%)&24/45 (53.3\%)\\\bottomrule
+\end{tabular}\end{table}
+
+Under strict scoring, consonant sandhi had the lowest accuracy and visarga sandhi the highest, which I did not expect, since visarga rules have a reputation for being intricate. However, the differences between categories are not statistically significant ($\chi^2=3.20$, $p=0.20$ strict; $\chi^2=0.48$, $p=0.78$ lenient), and under lenient scoring the order changes. They should not be read as evidence that one type of sandhi is harder for the model.
+
+\subsection{Sample of Transformations}\label{sec:sample}
+Table~\ref{tab:sample} shows twelve cases drawn from the full log, chosen to illustrate the three result types.
+\begin{table}[htbp]\centering\small
+\caption{Twelve illustrative transformations}\label{tab:sample}
+\begin{tabular}{lllcl}\toprule
+\textbf{Input}&\textbf{Expected}&\textbf{LLM Output}&\textbf{Tok.}&\textbf{Type}\\\midrule
+hima + ālaya&himālaya&himālaya&61&Correct\\
+mahā + ātmā&mahātmā&mahātmā&63&Correct\\
+dharma + ātmā&dharmātmā&dharmātmā&64&Correct\\
+guṇa + ākara&guṇākara&guṇākara&65&Correct\\\midrule
+rāma + ayanam&rāmāyaṇam&ramayanam&63&Diacritic\\
+vidyā + ālaya&vidyālaya&vidyalaya&63&Diacritic\\
+muni + indra&munīndra&munindra&60&Diacritic\\
+bhānu + udaya&bhānūdaya&bhanudaya&62&Diacritic\\\midrule
+deva + artha&devārtha&devaartha&60&Mismatch\\
+para + artha&parārtha&paramartha&59&Mismatch\\
+rāja + ājñā&rājājñā&raja ajña&63&Mismatch\\
+śiva + ālaya&śivālaya&sivaAlaya&62&Mismatch\\\bottomrule
+\end{tabular}\end{table}
+
+The ``Mismatch'' rows are the most informative. \emph{para + artha → paramartha} is not a transcription error: the output corresponds to \emph{paramārtha} (a different Sanskrit word, meaning ``highest truth'') in place of \emph{parārtha} (``for another's sake''). \emph{rāja + ājñā → raja ajña} shows no sandhi at all; the two words are still separate. \emph{śiva + ālaya → sivaAlaya} also leaves the two vowels uncombined; the capital \emph{A} stands for \emph{ā} in the Harvard-Kyoto and ITRANS schemes, but not in the IAST the prompt asked for. \emph{devaartha} is ambiguous: it may be a plain joining of the inputs, or an ITRANS-style spelling of the correct \emph{devārtha}, where \emph{aa} stands for \emph{ā}. I keep it as a mismatch because the prompt required IAST.
+
+\subsection{Discussion of Empirical Findings}
+Three observations follow from the results.
+
+First, on strict scoring the LLM is correct on roughly one transformation in three, and on lenient scoring roughly one in two. The Pāṇinian rules, by contrast, account for the whole dataset. This is a statement about coverage and not a competing test score: the expected outputs were themselves defined by the rules. What the experiment measures is how far the model falls short of that rule-defined standard.
+
+Second, every LLM answer---correct or not---costs an average of 63.5 tokens of processing. I did not measure the cost of a rule-based implementation, but applying a small set of string-rewriting rules needs no neural inference and should be very much cheaper. Across a deployed system serving millions of queries, model inference has real energy and water costs of the kind discussed by Patterson et al.\ (2021) and Li et al.\ (2023).
+
+Third, the LLM's errors are hard to trace. When the model returns \emph{paramartha} for \emph{parārtha}, its output does not show which part of the network caused the error. An error in a Pāṇinian derivation can be followed step by step to the sūtra that was misapplied.
+
+I want to be clear about what these results do and do not show. They do not show that LLMs are bad at language. They do not show that \Pan's grammar can replace a transformer. They show that in the narrow, rule-governed domain of Sanskrit sandhi, a compact formal system specifies the answers, while one small general-purpose model, prompted without the rules, misses roughly half of them even under lenient scoring.
+
+\section{Results}
+\subsection{Entropy Analysis}
+Table~\ref{tab:ent} and Figure~\ref{fig:ent} compare the two formal systems. Both spread their rules fairly evenly across categories, at about 92\% of the maximum. Because the two category schemes were chosen separately and differ in size, the raw values of 2.13 and 2.39 bits should not be ranked against each other.
+\begin{table}[htbp]\centering
+\caption{Shannon entropy of rule-type distributions}\label{tab:ent}
+\begin{tabular}{lrrrr}\toprule
+\textbf{System}&\textbf{Categories}&\textbf{Entropy (bits)}&\textbf{Max Entropy}&\textbf{Evenness} ($H/H_{\max}$)\\\midrule
+\Pan&5&2.13&2.32&91.7\%\\
+Python&6&2.39&2.58&92.6\%\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}\begin{axis}[ybar,width=8cm,height=6cm,ymin=0,ymax=3,enlarge x limits=.6,bar width=32pt,ylabel={Entropy (bits)},symbolic x coords={P,Y},xtick={P,Y},xticklabels={\Pan,Python},nodes near coords,every node near coord/.append style={/pgf/number format/fixed zerofill,/pgf/number format/precision=2,black},axis x line*=bottom,axis y line*=left]
+\addplot[fill=head,draw=none] coordinates {(P,2.13)(Y,2.39)};
+\end{axis}\end{tikzpicture}
+\caption{Entropy of the rule-type distributions in Tables~\ref{tab:prules} and~\ref{tab:pyrules}}\label{fig:ent}
+\end{figure}
+
+\subsection{Compression Ratio Analysis}\label{sec:comp}
+Table~\ref{tab:comp} and Figure~\ref{fig:comp} give the estimated sizes and expansion factors.
+\begin{table}[htbp]\centering
+\caption{Estimated size relative to \Pan's grammar}\label{tab:comp}
+\begin{tabular}{lrr}\toprule
+\textbf{System}&\textbf{Size (bits)}&\textbf{Expansion Factor}\\\midrule
+\Pan&285,048&1 (baseline)\\
+Python&15,000&0.05\\
+GPT-4 (unofficial estimate)&$2.88\times10^{13}$&$1.0\times10^{8}$\\
+Gemini 2.5 (unofficial estimate)&$1.60\times10^{13}$&$5.6\times10^{7}$\\
+Llama 3.1 (405B)&$6.48\times10^{12}$&$2.3\times10^{7}$\\\bottomrule
+\end{tabular}\end{table}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}\begin{axis}[ybar,ymode=log,log origin=infty,width=13cm,height=7cm,ymin=1e3,ymax=1e15,enlarge x limits=.13,bar width=26pt,ylabel={Size (bits, log scale)},symbolic x coords={P,Y,G,M,L},xtick=data,xticklabels={\Pan,Python,GPT-4,Gemini 2.5,Llama 3.1},axis x line*=bottom,axis y line*=left]
+\addplot[fill=head,draw=none] coordinates {(P,285048)(Y,15000)(G,2.88e13)(M,1.6e13)(L,6.48e12)};
+\end{axis}\end{tikzpicture}
+\caption{Estimated storage size by system (log scale)}\label{fig:comp}
+\end{figure}
+
+These factors depend on the assumed 9 characters per sūtra. Table~\ref{tab:sens} repeats the calculation with longer averages. Even at 30 characters per rule, the official Llama 3.1 count gives a factor of about 6.8 million. The exact multiple is uncertain, but the gap of many millions is not. The Python figure is equally approximate: the older grammar file distributed with Python's \texttt{lib2to3} module has 95 rules averaging about 58 characters, which would make Python roughly three times larger than shown, though still far smaller than any LLM.
+\begin{table}[htbp]\centering
+\caption{Sensitivity of the expansion factor to assumed sūtra length}\label{tab:sens}
+\begin{tabular}{rrrrr}\toprule
+\textbf{Chars/rule}&\textbf{Grammar (KB)}&\textbf{GPT-4}&\textbf{Gemini 2.5}&\textbf{Llama 3.1}\\\midrule
+9&35.6&$1.0\times10^8$&$5.6\times10^7$&$2.3\times10^7$\\
+15&59.4&$6.1\times10^7$&$3.4\times10^7$&$1.4\times10^7$\\
+30&118.8&$3.0\times10^7$&$1.7\times10^7$&$6.8\times10^6$\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Discussion}
+\subsection{The Architectural Cost of Generality}
+The gap between the \Ast{} and GPT-4, up to 100-million-fold in storage, represents what I call the ``Architectural Cost of Generality.'' The two systems do different jobs: the grammar describes one language, while an LLM stores vocabulary, world knowledge, and many languages and skills. The ratio therefore reflects the cost of generality as much as any architectural inefficiency, and this study cannot separate the two. The experiment offers a partial, narrower view. Within sandhi alone, a general model's additional capacity did not by itself produce reliable rule-following.
+
+\subsection{Entropy as a Description of Structure}
+The entropy values describe how \Pan's rules are distributed among functional types. No one type dominates, which fits the view of the grammar as an interlocking system in which operations, metarules, and definitions all carry substantial weight. In \Pan's grammar this organisation is explicit: human analysis has already sorted linguistic phenomena into rule classes. An LLM must instead acquire comparable regularities through exposure to large corpora.
+
+\subsection{The Generality--Efficiency Trade-off}
+\textbf{Representational size.} Moving from explicit rules to statistical learning increases storage by a factor of millions, in exchange for much broader ability.
+
+\textbf{Opacity and centralisation.} The scale required for performance makes these systems hard to inspect and concentrates development capacity within a small number of well-resourced organisations.
+
+\textbf{Environmental impact.} Large-scale training and inference carry substantial energy and water footprints (Patterson et al., 2021; Li et al., 2023).
+
+\subsection{Environmental and Sustainability Implications}
+Training GPT-3 used an estimated 1,287 MWh of electricity (Patterson et al., 2021), and training it in Microsoft's U.S. data centres could directly evaporate an estimated 700,000 litres of fresh water (Li et al., 2023). Inference adds to this with every query. If hybrid architectures allowed smaller models to be used for rule-governed tasks, they could reduce these costs, but this study does not measure how large the saving would be.
+
+\subsection{Interpretability}
+When the LLM produced \emph{paramartha} for \emph{parārtha}, nothing in its output explained why. Interpretability methods can sometimes locate and even edit the components behind a specific behaviour (Meng et al., 2022), but this takes specialised analysis of a model whose weights are available. By contrast, an error in a Pāṇinian derivation can be traced directly to a specific sūtra.
+
+\subsection{Toward Hybrid Architectures}
+This study does not suggest replacing neural networks with rule-based systems. The gap does, however, point to the value of neuro-symbolic hybrids: formal rules managing clear linguistic structures, neural models handling meaning and context. Such approaches could be particularly valuable for morphologically rich languages that have grammar descriptions but limited training data.
+
+\section{Limitations and Caveats}
+\textbf{Scope asymmetry.} LLMs encode far more than grammatical rules, so the compression ratio reflects the cost of generality as much as architectural inefficiency.
+
+\textbf{Size of the grammar.} The estimate covers only the sūtras. \Pan's system also relies on the Śivasūtras, the list of verbal roots (Dhātupāṭha), and the lists of nominal stems (Gaṇapāṭha), and its use depends on a trained reader. The average rule lengths are assumptions.
+
+\textbf{Parameter uncertainty.} The GPT-4 and Gemini 2.5 parameter counts are unofficial. Only the Llama 3.1 figure is confirmed by its developer.
+
+\textbf{Categorisation subjectivity.} Classifying Pāṇinian and Python rules into functional types involves interpretive judgement, and the counts are approximate. Different categories would give different entropy values.
+
+\textbf{Entropy interpretation.} Shannon entropy here measures how evenly rules are spread over categories, not system performance or efficiency.
+
+\textbf{Experiment scope.} The experiment covers 153 sandhi transformations, one model, one prompt, and one response per item. Other phenomena (verb conjugation, nominal declension, compounding), other models, and prompts that supply the rules remain for future work.
+
+\textbf{Scoring.} Each item has a single expected answer, so valid optional forms and other romanisation schemes may be marked wrong.
+
+\section{Conclusion}
+This research has explored the ``Efficiency Gap'' between the concise formal rules of Pāṇinian grammar and the statistical scale of Large Language Models. LLMs provide far broader utility, but they do so at a representational size millions of times larger than that of the grammar.
+
+The experiment adds a concrete case. Roughly 21 governing Pāṇinian rules account for all 153 sandhi transformations, while Claude Haiku 4.5, prompted without those rules, is correct on 33.3\% of cases under strict scoring (51.0\% under lenient scoring) and uses an average of 63.5 tokens per query.
+
+Three conclusions follow. First, the size gap, on the order of $10^7$ to $10^8$, reflects a shift from explicit description to statistical accumulation, and much of it pays for generality. Second, generality does not guarantee reliability in a narrow, rule-governed domain. Third, the \Ast{} shows that a large part of a language's structure can be written down in a very compact formal system. A promising direction for AI is to combine the rigour of formal rules with the flexibility of neural learning, rather than relying on either approach in isolation.
+
+\section*{Acknowledgements}
+The author gratefully acknowledges Prof.\ Dr.\ Subhash Chandra Dixit, retired Professor of Sanskrit at J.L.N.\ P.G.\ College, Etah, for invaluable guidance on Pāṇinian grammatical theory. The author also thanks the open-source communities maintaining the Digital Corpus of Sanskrit and the Sanskrit Heritage Site.
+
+\section*{References}
+\begin{enumerate}[itemsep=0pt,parsep=2pt]
+\item Bhardwaj, S., Gantayat, N., Chaturvedi, N., Garg, R., \& Agarwal, S. (2018). SandhiKosh: A Benchmark Corpus for Evaluating Sanskrit Sandhi Tools. In \emph{Proceedings of LREC 2018}.
+\item Briggs, R. (1985). Knowledge Representation in Sanskrit and Artificial Intelligence. \emph{AI Magazine}, 6(1), 32--39.
+\item Ingerman, P. Z. (1967). ``Pāṇini-Backus Form'' Suggested. \emph{Communications of the ACM}, 10(3), 137.
+\item Katre, S. M. (1987). \emph{\Ast{} of \Pan}. University of Texas Press.
+\item Kiparsky, P. (2009). On the Architecture of \Pan's Grammar. In G. Huet, A. Kulkarni, \& P. Scharf (Eds.), \emph{Sanskrit Computational Linguistics}, Lecture Notes in Computer Science 5402, 33--94. Springer.
+\item Li, P., Yang, J., Islam, M. A., \& Ren, S. (2023). Making AI Less ``Thirsty'': Uncovering and Addressing the Secret Water Footprint of AI Models. arXiv:2304.03271.
+\item Meng, K., Bau, D., Andonian, A., \& Belinkov, Y. (2022). Locating and Editing Factual Associations in GPT. \emph{NeurIPS}.
+\item Meta AI. (2024). The Llama 3 Herd of Models. arXiv:2407.21783.
+\item OpenAI. (2023). GPT-4 Technical Report. arXiv:2303.08774.
+\item Patterson, D., et al. (2021). Carbon Emissions and Large Neural Network Training. arXiv:2104.10350.
+\item Petersen, W. (2004). A Mathematical Analysis of \Pan's Śivasūtras. \emph{Journal of Logic, Language and Information}, 13, 471--489.
+\item Python Software Foundation. (2024). The Python Language Reference. \url{https://docs.python.org/3/reference/}
+\item Samarth P, \& Mahalingam, S. B. (2025). The Gemma Sutras: Fine-Tuning Gemma 3 for Sanskrit Sandhi Splitting. In \emph{Proceedings of the 9th Widening NLP Workshop}, 235--241.
+\item Shannon, C. E. (1948). A Mathematical Theory of Communication. \emph{Bell System Technical Journal}, 27(3), 379--423, and 27(4), 623--656.
+\item Staal, J. F. (1965). Context-sensitive Rules in \Pan. \emph{Foundations of Language}, 1, 63--72.
+\item Vaswani, A., et al. (2017). Attention Is All You Need. \emph{NeurIPS}.
+\end{enumerate}
+\end{document}

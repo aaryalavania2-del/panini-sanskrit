@@ -1,0 +1,2 @@
+model,total_transformations,correct,incorrect,accuracy_percent,total_input_tokens,total_output_tokens,avg_tokens_per_query
+claude-haiku-4-5-20251001,153,51,102,33.3,8546,1166,63.5
