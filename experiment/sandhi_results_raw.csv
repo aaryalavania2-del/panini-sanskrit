@@ -80,7 +80,7 @@ index,word1,word2,expected,llm_output,category,panini_rule,input_tokens,output_t
 79,vāk,devī,vāgdevī,vāgdevī,consonant,8.4.53,55,8,63,True
 80,sat,guru,sadguru,satguru,consonant,8.4.53,52,6,58,False
 81,ap,ja,abja,apja,consonant,8.4.53,52,5,57,False
-82,tat,ananta,tadananta,tad ananta,consonant,8.4.53,54,7,61,True
+82,tat,ananta,tadananta,tad ananta,consonant,8.2.39,54,7,61,True
 83,ut,gama,udgama,udgama,consonant,8.4.53,53,5,58,True
 84,tat,ṭīkā,taṭṭīkā,tat ṭīkā,consonant,8.4.41,58,11,69,False
 85,sat,ḍayate,saḍḍayate,saDDayate,consonant,8.4.41,56,8,64,False
@@ -100,21 +100,21 @@ index,word1,word2,expected,llm_output,category,panini_rule,input_tokens,output_t
 99,vi,nyāsa,vinyāsa,vinyāsa,consonant,8.4.1,54,7,61,True
 100,ṣaṭ,māsa,ṣaṇmāsa,sannmasa,consonant,8.4.45,59,7,66,False
 101,etat,murāri,etanmurāri,etad murāri,consonant,8.4.45,55,8,63,False
-102,vāk,īśa,vāgīśa,vāgīśa,consonant,8.4.53,56,9,65,True
-103,ap,indhana,abindhana,apindhana,consonant,8.4.53,54,7,61,False
+102,vāk,īśa,vāgīśa,vāgīśa,consonant,8.2.39,56,9,65,True
+103,ap,indhana,abindhana,apindhana,consonant,8.2.39,54,7,61,False
 104,ut,lāsa,ullāsa,utlāsa,consonant,8.4.60,54,7,61,False
 105,tat,lokam,tallokam,tatlokam,consonant,8.4.60,54,7,61,False
 106,sam,rakṣaṇa,saṃrakṣaṇa,samrakṣaṇa,consonant,8.3.23,58,11,69,False
-107,sat,hṛdaya,sadhṛdaya,sathrdaya,consonant,8.4.62,56,7,63,False
+107,sat,hṛdaya,saddhṛdaya,sathrdaya,consonant,8.4.62,56,7,63,False
 108,vāk,hari,vāgghari,vaghari,consonant,8.4.62,55,5,60,False
-109,rāmaḥ,gacchati,rāmo gacchati,rāmo gacchati,visarga,6.1.113,60,10,70,True
-110,rāmaḥ,vadati,rāmo vadati,ramaḥ vadati,visarga,6.1.113,58,10,68,False
-111,bālaḥ,dhāvati,bālo dhāvati,bālo dhāvati,visarga,6.1.113,60,10,70,True
+109,rāmaḥ,gacchati,rāmo gacchati,rāmo gacchati,visarga,6.1.114,60,10,70,True
+110,rāmaḥ,vadati,rāmo vadati,ramaḥ vadati,visarga,6.1.114,58,10,68,False
+111,bālaḥ,dhāvati,bālo dhāvati,bālo dhāvati,visarga,6.1.114,60,10,70,True
 112,sūryaḥ,uditaḥ,sūrya uditaḥ,suryoditah,visarga,6.1.114,63,8,71,False
-113,devaḥ,jayati,devo jayati,devajayati,visarga,6.1.113,57,7,64,False
-114,naraḥ,gacchati,naro gacchati,narag gacchati,visarga,6.1.113,59,9,68,False
-115,śiṣyaḥ,namati,śiṣyo namati,śiṣyo namati,visarga,6.1.113,61,10,71,True
-116,rāmaḥ,bhavati,rāmo bhavati,raamo bhavati,visarga,6.1.113,59,8,67,False
+113,devaḥ,jayati,devo jayati,devajayati,visarga,6.1.114,57,7,64,False
+114,naraḥ,gacchati,naro gacchati,narag gacchati,visarga,6.1.114,59,9,68,False
+115,śiṣyaḥ,namati,śiṣyo namati,śiṣyo namati,visarga,6.1.114,61,10,71,True
+116,rāmaḥ,bhavati,rāmo bhavati,raamo bhavati,visarga,6.1.114,59,8,67,False
 117,munīḥ,vadati,munir vadati,munirvadati,visarga,8.3.15,57,8,65,True
 118,punaḥ,gacchati,punar gacchati,punargacchati,visarga,8.3.15,59,8,67,True
 119,rāmaḥ,atra,rāmo'tra,ramaatra,visarga,6.1.109,58,6,64,False

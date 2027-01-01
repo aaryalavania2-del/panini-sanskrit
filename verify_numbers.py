@@ -43,7 +43,7 @@ for chars in (9, 15, 30):
     row = f"{chars}&{size / 8000:.1f}&{cells}"
     quoted(f"sensitivity {chars}", row)
 sutras = ["akaḥ savarṇe dīrghaḥ", "ād guṇaḥ", "iko yaṇ aci", "visarjanīyasya saḥ",
-          "kupvoḥ ẖkaḫpau ca", "jhalāṃ jaś jhaśi", "stoḥ ścunā ścuḥ", "vṛddhir eci"]
+          "kupvoḥ ẖkaḫpau ca", "haśi ca", "stoḥ ścunā ścuḥ", "vṛddhir eci"]
 avg = sum(map(len, sutras)) / 8
 quoted("eight sutras average length", f"average {avg:.1f} characters")
 

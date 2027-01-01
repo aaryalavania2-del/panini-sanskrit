@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
-\usepackage[margin=2.55cm]{geometry}
+\usepackage[hmargin=2.55cm,vmargin=2.3cm]{geometry}
 \usepackage{amsmath,booktabs,tabularx,array,xcolor,enumitem,microtype,titlesec,caption}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.18}
@@ -134,7 +134,7 @@ The maximum possible entropy for a 5-category system is $\log_2(5)=2.32$ bits. \
 \subsection{Compression Ratio Calculation}\label{sec:size}
 For formal grammar systems:
 \begin{equation}\text{Size}_{\text{grammar}}=N_{\text{rules}}\times C_{\text{avg}}\times 8\text{ bits/character}\end{equation}
-For \Pan's system I assume an average of 9 characters per rule: $3{,}959\times9\times8=285{,}048$ bits ($\approx35.6$ KB). For Python I assume 15: $125\times15\times8=15{,}000$ bits ($\approx1.9$ KB). Both averages are low. The eight sūtras in Table~\ref{tab:sutras}, for example, average 14.5 characters in transliteration, counting spaces. Section~\ref{sec:comp} therefore tests how much the result depends on this assumption.
+For \Pan's system I assume an average of 9 characters per rule: $3{,}959\times9\times8=285{,}048$ bits ($\approx35.6$ KB). For Python I assume 15: $125\times15\times8=15{,}000$ bits ($\approx1.9$ KB). Both averages are low. The eight sūtras in Table~\ref{tab:sutras}, for example, average 13.4 characters in transliteration, counting spaces. Section~\ref{sec:comp} therefore tests how much the result depends on this assumption.
 
 For large language models:
 \begin{equation}\text{Size}_{\text{LLM}}=N_{\text{parameters}}\times16\text{ bits/parameter}\end{equation}
@@ -168,7 +168,7 @@ A small but important methodological issue surfaced once the results came in. Th
 I report both numbers. The strict number is the headline figure, since the prompt asked for IAST. Neither score is perfect. Lenient scoring can be too generous, because without macrons it cannot tell whether a vowel was correctly lengthened or one vowel was simply dropped, and without underdots it accepts \emph{tat ṭīkā} for \emph{taṭṭīkā}. It can also be too harsh, because it does not recognise other romanisation schemes, or valid optional forms that differ from the one recorded.
 
 \subsection{Pāṇinian Coverage}
-The 153 transformations were each mapped to one governing sūtra. The full set maps to 21 distinct Pāṇinian rules. Table~\ref{tab:sutras} shows the eight most frequent; the remaining 13 account for the other 60 cases.
+The 153 transformations were each mapped to one governing sūtra. The full set maps to 21 distinct Pāṇinian rules. Table~\ref{tab:sutras} shows the eight most frequent; the remaining 13 account for the other 54 cases.
 
 \begin{table}[htbp]\centering
 \caption{Most frequent Pāṇinian rules in the dataset}\label{tab:sutras}
@@ -176,15 +176,15 @@ The 153 transformations were each mapped to one governing sūtra. The full set m
 \textbf{Sūtra}&\textbf{Cases}&\textbf{Operation}\\\midrule
 6.1.101&22&Savarṇa dīrgha (\emph{a/ā + a/ā → ā}, etc.)\\
 6.1.87&17&Guṇa substitution (\emph{a + i → e}, \emph{a + u → o})\\
+6.1.114&14&Visarga after \emph{a/ā} before voiced sounds (\emph{aḥ → o}, or lost)\\
 6.1.77&12&Yaṇ substitution (\emph{i → y}, \emph{u → v} before a dissimilar vowel)\\
 8.3.34&10&Visarga → \emph{s} before voiceless consonants\\
 8.3.37&8&Visarga retention (optional) before \emph{k, kh, p, ph}\\
-8.4.53&8&Jaśtva (voicing of obstruents before voiced stops)\\
 8.4.40&8&Ścutva (palatal assimilation)\\
 6.1.88&8&Vṛddhi (\emph{a + e → ai}, \emph{a + o → au})\\\bottomrule
 \end{tabular}\end{table}
 
-Only the main rule is recorded for each case. Some outputs also need a secondary rule: in \emph{rāma + ayanam → rāmāyaṇam}, 6.1.101 lengthens the vowel, but the change of \emph{n} to \emph{ṇ} comes from a separate rule in 8.4. Twenty-one is therefore the number of governing rules, not of every rule a full derivation would use. The count is also approximate, because a few labels name a closely related rule rather than the exact one. Visarga before voiced consonants, for example, is labelled 6.1.113 where 6.1.114 is the more precise reference. The labels do not affect the accuracy results. This paper does not report a test of a software implementation of the rules.
+Only the main rule is recorded for each case. Some outputs also need a secondary rule: in \emph{rāma + ayanam → rāmāyaṇam}, 6.1.101 lengthens the vowel, but the change of \emph{n} to \emph{ṇ} comes from a separate rule in 8.4. Twenty-one is therefore the number of governing rules, not of every rule a full derivation would use. The count is also approximate, because a few labels name a closely related rule rather than the exact one. Loss of visarga, as in \emph{devā gacchanti}, for example, is grouped under 6.1.114, although that rule strictly covers only the change to \emph{o}. I reviewed the labels and expected forms after the run and corrected ten labels and one expected form; the model outputs are as logged, and no score changed. This paper does not report a test of a software implementation of the rules.
 
 \subsection{LLM Results}
 Claude Haiku's performance across the 153 transformations is summarised in Table~\ref{tab:llm}.
